@@ -1,0 +1,179 @@
+
+==============================================================================
+symbols.csv
+==============================================================================
+rows=31  unique security_id=30  unique ticker (raw)=31  unique ticker (upper/trim)=30
+null rate per column:
+ source_row            0.000
+security_id           0.000
+ticker                0.000
+company_name          0.000
+sector                0.000
+listing_date          0.000
+delisting_date        0.968
+shares_outstanding    0.000
+sectors:
+ sector
+Healthcare                6
+Financials                5
+Energy                    5
+Industrials               5
+Consumer                  5
+Technology                4
+Information Technology    1
+duplicate security_id rows:
+     source_row security_id ticker        company_name      sector listing_date delisting_date  shares_outstanding
+8           10      SEC009   ISTK  Iston Therapeutics  Healthcare   2022-09-03            NaT           320000000
+30          32      SEC009   istk  ISTON THERAPEUTICS  Healthcare   2022-09-03            NaT           320000000
+non-canonical tickers:
+     source_row security_id ticker        company_name      sector listing_date delisting_date  shares_outstanding
+30          32      SEC009   istk  ISTON THERAPEUTICS  Healthcare   2022-09-03            NaT           320000000
+sectors outside the allowed six:
+     source_row security_id ticker   company_name                  sector listing_date delisting_date  shares_outstanding
+12          14      SEC013   MARB  Maron Systems  Information Technology   2021-01-03            NaT           407000000
+listing_date range: 2019-01-03 to 2025-05-12
+listed inside the 2025-01-02..2025-06-30 window:
+    security_id ticker listing_date
+28      SEC029   CELK   2025-03-03
+29      SEC030   DOVV   2025-05-12
+delisted:
+    security_id ticker delisting_date
+24      SEC025   YARL     2025-04-30
+
+==============================================================================
+symbol_history.csv
+==============================================================================
+   source_row security_id         change_type  old_value   new_value effective_date
+0           2      SEC017              ticker       ORBT        ORBX     2025-03-17
+1           3      SEC022              sector     Energy  Technology     2025-05-01
+2           4      SEC010  shares_outstanding  207000000   414000000     2025-04-01
+
+==============================================================================
+data-quality findings in the reference files
+==============================================================================
+      key                                                                                                                                               problem                                                             decision
+0  SEC009                                                                                                     ticker 'istk' is not upper-case/trimmed (line 32)                                                  normalise to 'ISTK'
+1  SEC009  security_id appears 2 times (lines [10, 32]); the copies differ only in letter case (['ISTK', 'istk'], ['Iston Therapeutics', 'ISTON THERAPEUTICS'])                        keep line 10 (proper case), drop line(s) [32]
+2  SEC013                                                                                    sector 'Information Technology' is not one of the 6 allowed values                                                  map to 'Technology'
+3  SEC022                   symbols.csv sector='Energy' but history changes it to 'Technology' from 2025-05-01; symbols.csv should hold the end-of-window value  trust the dated history record: end-of-window sector = 'Technology'
+
+==============================================================================
+dim_symbol: securities with more than one version
+==============================================================================
+   security_id ticker       sector  shares_outstanding valid_from   valid_to
+10      SEC010   JORV       Energy           207000000 2023-10-03 2025-04-01
+11      SEC010   JORV       Energy           414000000 2025-04-01 2262-04-11
+18      SEC017   ORBT  Industrials           725000000 2020-05-03 2025-03-17
+19      SEC017   ORBX  Industrials           725000000 2025-03-17 2262-04-11
+24      SEC022   VALX       Energy           705000000 2020-10-03 2025-05-01
+25      SEC022   VALX   Technology           705000000 2025-05-01 2262-04-11
+
+master rows=30  dim_symbol rows=34
+
+==============================================================================
+bars_1m.parquet: distinct tickers
+==============================================================================
+          bars  runs  first_day   last_day  days  in_reference
+ticker                                                        
+BELX    144633     4 2025-01-02 2025-06-30   124          True
+LUMX    144453     3 2025-01-02 2025-06-30   124          True
+ARVT    144451     3 2025-01-02 2025-06-30   124          True
+MARB    144448     3 2025-01-02 2025-06-30   124          True
+ISTK    144435     3 2025-01-02 2025-06-30   124          True
+VALX    144430     3 2025-01-02 2025-06-30   124          True
+PYRM    144428     3 2025-01-02 2025-06-30   124          True
+DALN    144426     3 2025-01-02 2025-06-30   124          True
+WESB    144425     3 2025-01-02 2025-06-30   124          True
+INDEX   144422     3 2025-01-02 2025-06-30   124          True
+ZENM    144421     3 2025-01-02 2025-06-30   124          True
+UMBT    144420     3 2025-01-02 2025-06-30   124          True
+TAVV    144420     3 2025-01-02 2025-06-30   124          True
+FENM    144419     3 2025-01-02 2025-06-30   124          True
+NOVN    144418     3 2025-01-02 2025-06-30   124          True
+HALS    144418     3 2025-01-02 2025-06-30   124          True
+CORB    144411     3 2025-01-02 2025-06-30   124          True
+SOLK    144408     3 2025-01-02 2025-06-30   124          True
+JORV    144403     3 2025-01-02 2025-06-30   124          True
+ERTL    144399     3 2025-01-02 2025-06-30   124          True
+XERN    144398     3 2025-01-02 2025-06-30   124          True
+ORBL    144388     3 2025-01-02 2025-06-30   124          True
+BRIS    144385     3 2025-01-02 2025-06-30   124          True
+ROSS    144384     3 2025-01-02 2025-06-30   124          True
+ASTR    144373     3 2025-01-02 2025-06-30   124          True
+KELT    144369     3 2025-01-02 2025-06-30   124          True
+GALR    144271     3 2025-01-02 2025-06-30   124          True
+CELK     97083     3 2025-03-03 2025-06-30    83          True
+YARL     95112     3 2025-01-02 2025-04-29    82          True
+ORBX     85343     3 2025-03-17 2025-06-30    73          True
+ORBT     59061     3 2025-01-02 2025-03-14    51          True
+DOVV     39928     3 2025-05-12 2025-06-30    34          True
+ZZZT       392     1 2025-03-17 2025-03-17     1         False
+
+33 distinct tickers, 4,276,175 bars, 425 bars with no provisional date
+tickers that are not upper-case/trimmed: 0
+
+==============================================================================
+bar resolution outcome
+==============================================================================
+symbol_status
+RESOLVED    4275358
+NO_DATE         425
+rejects by detail / run / ticker:
+ reject_detail            run        ticker
+ticker_not_in_reference  RUN-2025A  ZZZT      392
+
+==============================================================================
+rename and listing-window checks
+==============================================================================
+ORBT on/after rename 2025-03-17               0 bars   (ticker seen 2025-01-02 .. 2025-03-14)
+ORBX before rename                            0 bars   (ticker seen 2025-03-17 .. 2025-06-30)
+YARL on/after delisting 2025-04-30            0 bars   (ticker seen 2025-01-02 .. 2025-04-29)
+CELK before listing 2025-03-03                0 bars   (ticker seen 2025-03-03 .. 2025-06-30)
+DOVV before listing 2025-05-12                0 bars   (ticker seen 2025-05-12 .. 2025-06-30)
+
+ZZZT profile: 392 bars, runs ['RUN-2025A'] days [datetime.date(2025, 3, 17)] distinct ts 390
+ distinct OHLCV values: {'open': 1, 'high': 1, 'low': 1, 'close': 1, 'volume': 1}
+ tickers with the same first close that day: ['ARVT', 'ZZZT']
+
+==============================================================================
+index identification
+==============================================================================
+declared in sim_runs.json: INDEX
+INDEX bars per run: {'RUN-2025A': 48339, 'RUN-2025B': 48129, 'RUN-2025C': 47940}
+INDEX trading days per run: {'RUN-2025A': 124, 'RUN-2025B': 123, 'RUN-2025C': 123}  vs max per stock: {'RUN-2025A': 124, 'RUN-2025B': 123, 'RUN-2025C': 123, 'RUN-TEST': 2}
+INDEX close range: 755.19 to 1483.31  | first bar of each run: {'RUN-2025A': 998.67, 'RUN-2025B': 999.96, 'RUN-2025C': 1002.95}
+      run_id  complete_minutes  median_within_day_cv_of_k  corr_level_vs_total_cap  median_index_vol_over_sum_vol  index_first_close
+0  RUN-2025A             47705                   0.001941                 0.904135                       1.002064             998.67
+1  RUN-2025B             47451                   0.002176                 0.585183                       1.000042             999.96
+2  RUN-2025C             47264                   0.002554                 0.979519                       1.000052            1002.95
+
+==============================================================================
+vendor_daily.csv resolution
+==============================================================================
+symbol_status
+RESOLVED    10831 
+rejects: 0
+
+==============================================================================
+events.json resolution
+==============================================================================
+symbol_status
+RESOLVED    59
+   source_row          reject_detail                                                                                                                                                                                                                                       raw_payload
+0          15         before_listing  {"event_id": "EV0016", "type": "earnings", "time": "2025-02-14T09:30:00-05:00", "ticker": "CELK", "details.session": "pre_open", "details.duration_minutes": NaN, "details.ratio": NaN, "source_row": 15, "trading_date": "2025-02-14 00:00:00"}
+1          20         before_listing  {"event_id": "EV0021", "type": "earnings", "time": "2025-03-06T09:30:00-05:00", "ticker": "DOVV", "details.session": "pre_open", "details.duration_minutes": NaN, "details.ratio": NaN, "source_row": 20, "trading_date": "2025-03-06 00:00:00"}
+2          54  on_or_after_delisting  {"event_id": "EV0055", "type": "earnings", "time": "2025-05-30T09:30:00-04:00", "ticker": "YARL", "details.session": "pre_open", "details.duration_minutes": NaN, "details.ratio": NaN, "source_row": 54, "trading_date": "2025-05-30 00:00:00"}
+
+==============================================================================
+summary
+==============================================================================
+     source_file                          symbol_status    rows
+ bars_1m.parquet                                NO_DATE     425
+ bars_1m.parquet                               RESOLVED 4275358
+ bars_1m.parquet UNKNOWN_SYMBOL:ticker_not_in_reference     392
+     events.json                               RESOLVED      59
+     events.json          UNKNOWN_SYMBOL:before_listing       2
+     events.json   UNKNOWN_SYMBOL:on_or_after_delisting       1
+vendor_daily.csv                               RESOLVED   10831
+
+written to /mnt/project-files/M1/output

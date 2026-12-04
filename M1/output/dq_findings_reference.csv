@@ -1,0 +1,5 @@
+file,key,problem,detection,decision,rows_affected
+symbols.csv,SEC009,ticker 'istk' is not upper-case/trimmed (line 32),compare ticker with ticker.strip().upper(),normalise to 'ISTK',1
+symbols.csv,SEC009,"security_id appears 2 times (lines [10, 32]); the copies differ only in letter case (['ISTK', 'istk'], ['Iston Therapeutics', 'ISTON THERAPEUTICS'])",duplicated('security_id'); then compare all columns case-insensitively,"keep line 10 (proper case), drop line(s) [32]",1
+symbols.csv,SEC013,sector 'Information Technology' is not one of the 6 allowed values,sector not in ALLOWED_SECTORS,map to 'Technology',1
+symbols.csv / symbol_history.csv,SEC022,symbols.csv sector='Energy' but history changes it to 'Technology' from 2025-05-01; symbols.csv should hold the end-of-window value,compare each security's last history new_value with symbols.csv,trust the dated history record: end-of-window sector = 'Technology',1

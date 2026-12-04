@@ -1,0 +1,35 @@
+symbol_sk,security_id,ticker,sector,shares_outstanding,company_name,valid_from,valid_to,listing_date,delisting_date,is_index,is_current
+1,INDEX,INDEX,,,MarketSim cap-weighted index,1900-01-01,2262-04-11,,,True,True
+2,SEC001,ARVT,Technology,772000000,Arvon Systems,2019-01-03,2262-04-11,2019-01-03,,False,True
+3,SEC002,BELX,Financials,193000000,Belia Capital,2020-02-03,2262-04-11,2020-02-03,,False,True
+4,SEC003,CORB,Healthcare,660000000,Coron Therapeutics,2021-03-03,2262-04-11,2021-03-03,,False,True
+5,SEC004,DALN,Energy,192000000,Dalia Energy,2022-04-03,2262-04-11,2022-04-03,,False,True
+6,SEC005,ERTL,Industrials,141000000,Erton Industries,2023-05-03,2262-04-11,2023-05-03,,False,True
+7,SEC006,FENM,Consumer,483000000,Fenia Brands,2019-06-03,2262-04-11,2019-06-03,,False,True
+8,SEC007,GALR,Technology,118000000,Galon Systems,2020-07-03,2262-04-11,2020-07-03,,False,True
+9,SEC008,HALS,Financials,410000000,Halia Capital,2021-08-03,2262-04-11,2021-08-03,,False,True
+10,SEC009,ISTK,Healthcare,320000000,Iston Therapeutics,2022-09-03,2262-04-11,2022-09-03,,False,True
+11,SEC010,JORV,Energy,207000000,Joria Energy,2023-10-03,2025-04-01,2023-10-03,,False,False
+12,SEC010,JORV,Energy,414000000,Joria Energy,2025-04-01,2262-04-11,2023-10-03,,False,True
+13,SEC011,KELT,Industrials,551000000,Kelon Industries,2019-11-03,2262-04-11,2019-11-03,,False,True
+14,SEC012,LUMX,Consumer,412000000,Lumia Brands,2020-12-03,2262-04-11,2020-12-03,,False,True
+15,SEC013,MARB,Technology,407000000,Maron Systems,2021-01-03,2262-04-11,2021-01-03,,False,True
+16,SEC014,NOVN,Financials,235000000,Novia Capital,2022-02-03,2262-04-11,2022-02-03,,False,True
+17,SEC015,ORBL,Healthcare,69000000,Orbon Therapeutics,2023-03-03,2262-04-11,2023-03-03,,False,True
+18,SEC016,PYRM,Energy,360000000,Pyria Energy,2019-04-03,2262-04-11,2019-04-03,,False,True
+19,SEC017,ORBT,Industrials,725000000,Quaon Industries,2020-05-03,2025-03-17,2020-05-03,,False,False
+20,SEC017,ORBX,Industrials,725000000,Quaon Industries,2025-03-17,2262-04-11,2020-05-03,,False,True
+21,SEC018,ROSS,Consumer,41000000,Rosia Brands,2021-06-03,2262-04-11,2021-06-03,,False,True
+22,SEC019,SOLK,Technology,421000000,Solon Systems,2022-07-03,2262-04-11,2022-07-03,,False,True
+23,SEC020,TAVV,Financials,891000000,Tavia Capital,2023-08-03,2262-04-11,2023-08-03,,False,True
+24,SEC021,UMBT,Healthcare,203000000,Umbon Therapeutics,2019-09-03,2262-04-11,2019-09-03,,False,True
+25,SEC022,VALX,Energy,705000000,Valia Energy,2020-10-03,2025-05-01,2020-10-03,,False,False
+26,SEC022,VALX,Technology,705000000,Valia Energy,2025-05-01,2262-04-11,2020-10-03,,False,True
+27,SEC023,WESB,Industrials,72000000,Weson Industries,2021-11-03,2262-04-11,2021-11-03,,False,True
+28,SEC024,XERN,Consumer,296000000,Xeria Brands,2022-12-03,2262-04-11,2022-12-03,,False,True
+29,SEC025,YARL,Technology,842000000,Yaron Systems,2023-01-03,2025-04-30,2023-01-03,2025-04-30,False,True
+30,SEC026,ZENM,Financials,462000000,Zenia Capital,2019-02-03,2262-04-11,2019-02-03,,False,True
+31,SEC027,ASTR,Healthcare,250000000,Aston Therapeutics,2020-03-03,2262-04-11,2020-03-03,,False,True
+32,SEC028,BRIS,Energy,717000000,Briia Energy,2021-04-03,2262-04-11,2021-04-03,,False,True
+33,SEC029,CELK,Industrials,670000000,Celon Industries,2025-03-03,2262-04-11,2025-03-03,,False,True
+34,SEC030,DOVV,Consumer,740000000,Dovia Brands,2025-05-12,2262-04-11,2025-05-12,,False,True
