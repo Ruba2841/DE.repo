@@ -1,0 +1,8 @@
+source_file,symbol_status,rows
+bars_1m.parquet,NO_DATE,425
+bars_1m.parquet,RESOLVED,4275358
+bars_1m.parquet,UNKNOWN_SYMBOL:ticker_not_in_reference,392
+events.json,RESOLVED,59
+events.json,UNKNOWN_SYMBOL:before_listing,2
+events.json,UNKNOWN_SYMBOL:on_or_after_delisting,1
+vendor_daily.csv,RESOLVED,10831
